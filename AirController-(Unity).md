@@ -1,6 +1,6 @@
 ## AirController (Unity)
 
-The AirController is the base class that handles everything, even though AirController works out of the box it is advised that all 3 classes get extended for custom behavior.
+The AirController is the base class that handles everything, even though AirController works out of the box it is advised that the AirController, Device and Player classes get extended for custom behavior.
 
 ![AirController editor window](http://i.imgur.com/u6ziTRl.png)
 
