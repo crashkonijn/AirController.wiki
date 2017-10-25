@@ -54,6 +54,12 @@ By adding air-pan="true" to an air-page element it will send pan (drag) events w
 ### Swipe
 By adding air-swipe="true" to an air-page element it will send swipe events when on that page
 
+### Custom data
+If you set data on a device by using Device.SetData(key, data) you can let AirController put that in your HTML automatically by using air-data="key".
+```HTML
+<p air-data="score"></p>
+```
+
 ## Javascript
 
 This is all javascript that's needed at the end of your HTML
