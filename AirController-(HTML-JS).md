@@ -60,6 +60,27 @@ If you set data on a device by using Device.SetData(key, data) you can let AirCo
 <p air-data="score"></p>
 ```
 
+### Classes
+Each device in unity has a Classes variable, it's contents will be added to the class attribute of the body tag in the controller's HTML.
+Unity:
+```C#
+Device.Classes = "color0";
+```
+CSS:
+```CSS
+.color0 .this-div-needs-color {
+    background-color: blue;
+}
+.color1 .this-div-needs-color {
+    background-color: red
+}
+```
+HTML:
+```HTML
+<div class="this-div-needs-color"></div>
+<!-- This div will now have a blue background -->
+```
+
 ## Javascript
 
 This is all javascript that's needed at the end of your HTML
