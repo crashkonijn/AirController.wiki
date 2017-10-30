@@ -62,6 +62,7 @@ If you set data on a device by using Device.SetData(key, data) you can let AirCo
 
 ### Classes
 Each device in unity has a Classes variable, it's contents will be added to the class attribute of the body tag in the controller's HTML.
+
 Unity:
 ```C#
 Device.Classes = "color0";
