@@ -2,20 +2,20 @@
 
 ### Variables
 ```C#
-// Reference to the DeviceMotion data
+// Holds the [DeviceMotion](#DeviceMotion) object
 public DeviceMotion Motion { get; private set; }
 
-// Reference to the DeviceOrientation data
+// Holds the [DeviceOrientation](#DeviceOrientation) object
 public DeviceOrientation Orientation { get; private set; }
 
-// Reference to the TouchSwipe data
+// Holds the [TouchSwipe](#TouchSwipe) object
 public TouchSwipe Swipe { get; private set; }
 
-// Reference to the TouchPan data
+// Holds the [TouchPan](#TouchPan) object
 public TouchPan Pan { get; private set; }
 ```
 
-### Functions
+### Methods
 ```C#
 // Returns true if the button was pressed this frame
 public bool GetKey (string key) {}
@@ -26,6 +26,15 @@ public bool GetKeyDown (string key) {}
 // True if the button was released this frame.
 // Note: Only works for "hold" buttons
 public bool GetKeyUp (string key) {}
+
+// Returns the x axis of an input vector
+public float GetHorizontalAxis(string key)
+
+// Returns the y axis of an input vector
+public float GetVerticalAxis(string key)
+
+// Returns the vector of a given key
+public Vector2 GetVector(string key)
 ```
 
 ### DeviceMotion
@@ -59,8 +68,8 @@ public float Z { get { return Gamma; } }
 
 // Returns the euler angles base on the data
 public Vector3 EulerAngles
-
 ```
+
 ### TouchPan (Drag)
 ```C#
 // The position (in screen pixels) when the event started
@@ -87,6 +96,7 @@ public void Touching (Action<Vector2, Vector2> callback){}
 // Calls the input action when IsTouchEnd
 public void TouchEnd (Action<Vector2, Vector2> callback) {}
 ```
+
 ### TouchSwipe
 ```C#
 // The direction of the last event

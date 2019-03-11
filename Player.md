@@ -32,7 +32,7 @@ public bool HasDevice;
 public Input Input;
 ```
 
-### Functions
+### Methods
 
 ```C#
 // Claims this player for a device

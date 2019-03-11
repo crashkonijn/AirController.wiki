@@ -8,45 +8,60 @@ The HTML follows a very simple boilerplate to make the controller. The AirContro
 First off everything has to be put in pages, these pages can be switched by the unity plugin. A page is created like this:
 
 ```HTML
-<div id="Name" air-page="Name" class="page">
+<air-page name"loading">
 	<!-- page content -->
-</div>
+</air-page>
 ```
 
-### Button (tap)
-By adding the following to an HTML object it will become a button that sends onTouchStart events:
+AirPage uses the [Base Mixin](#base-mixin) | [Unity reference](Device)
+
+
+### Button
+The air-button can be used to send simple inputs to Unity
 ```HTML
-air-tap-btn="name"
+<air-button name"jump" mode="down">Jump</air-button>
+<air-button name"select-character" mode="down" value="1">Character 1</air-button>
+<air-button name"select-character" mode="down" value="2">Character 2</air-button>
 ```
 
-### Button (hold)
-By adding the following to an HTML object it will become a button that sends both onTouchStart and onTouchEnd events:
-```HTML
-air-hold-btn="name"
+AirButton has the following properties:
+
+| Property | Type   | Required | Default | Description                                            |
+| -------- | ------ | -------- | ------- | ------------------------------------------------------ |
+| mode     | String | True     |         | Valid inputs are: down, hold, tap, double-tap.         |
+| value    | Int    | False    |         | Can be an integer value that gets send with the event. |
+
+These are the modes:
+
+| Mode       | Description                                                  |
+| ---------- | ------------------------------------------------------------ |
+| down       | Sends the 'down' (onTouchStart) event                        |
+| hold       | Sends the 'down' (onTouchStart) and 'up' (onTouchEnd) events |
+| tap        | Sends the 'down' (onTap) event                               |
+| double-tap | Sends the 'down' (onDoubleTap) event                         |
+
+AirButton uses the [Base Mixin](#base-mixin), [Anchor Mixin](#anchor-mixin) & [Premium Mixin](#premium-mixin) | [Unity reference](Device)
+
+### Profile image
+
+Loading the users profile image with AirController is exceptionally easy. The below example will load the profile image in there
+
+```html
+<air-profile-image name="profile" anchor="center-center"></air-profile-image>
 ```
 
-### Button with int value
-The below example shows how to add a value to a button
-```HTML
-air-tap-btn="name:0"
-air-hold-btn="name:1";
-```
-
-### Hero only button
-By adding the following to an HTML object it will become a hero only. The button won't send any information as long as the device is not marked as a hero, but will instead open up the become hero screen.
-```HTML
-air-hero="true"
-```
-When the following class is added to an object it's alpha will become 0.5f when the device is not marked as hero.
-```HTML
-class="herodisabled"
-```
-
-### Profile picture
-By adding "air-profile-picture" to an HTML element it's CSS background-image value will be set to the profile picture 
+AirProfileImage uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin)
 
 ### Device motion & orientation
-By adding air-gyroscope="true" to an air-page element it will send gyro data when on that page
+By adding the air-gyroscope element to a page it will send the device motion & orientation data to Unity.
+
+```html
+<air-page name="flying">
+	<air-gyroscope name="motion"></air-gyroscope>
+</air-page>
+```
+
+[Unity reference](Input)
 
 ### Pan (drag)
 By adding air-pan="true" to an air-page element it will send pan (drag) events when on that page
@@ -82,93 +97,79 @@ HTML:
 <!-- This div will now have a blue background -->
 ```
 
-## Javascript
+### Mixins
 
-This is all javascript that's needed at the end of your HTML
+Mixins are sections of code that get reused within AirController (vue)
 
-```Javascript
-controller.init(page, orientation, vibrate);
-// Example:
-controller.init("Loading", AirConsole.ORIENTATION_LANDSCAPE, true);
-```
-### Callbacks
+#### Base Mixin
 
-The controller has a couple of callbacks to make it easy to implement your own javascript features.
+The base mixin is used in all AirController vue objects. It holds all base functionality. 
 
-```Javascript
-// Callback whenever data is received, but doesn't necessarily mean custom data was changed.
-// Data is stored as key/value, as provided by Device.SetData(key, value) in Unity.
-controller.onData = function (customData) {};
+------
 
-// Called when a new page is shown, includes the new page object
-controller.onShowPage = function (newPage) {};
+The base mixin will add the following classes to the object: 
 
-// Called when a user becomes a hero, or when any user becomes or is a hero
-controller.onBecameHero = function () {};
+[component-name] & [component-name]--[id || name]
+
+```html
+<air-button name="jump"></air-button> // air-button & air-button--jump
+<air-axis name="move"></air-axis> // air-axis & air-axis--move
+<air-axis id="left" name="move"></air-axis> // air-axis & air-axis--left
 ```
 
+------
 
-## Example
-```HTML
-<html>
-<head>
-    <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-    <link rel="stylesheet" type="text/css" href="AirController/css/AirController.css">
-    <style>
-        .button {
-            float:left;
-            height:50%;
-            width:50%;
-            text-align: center;
-            vertical-align: middle;
-            line-height: 50vh;
-        }
-        #not_joined_joystick, #joined_joystick {
-            background-color: #8e79ff
-        }
-        #not_joined_button {
-            background-color: #cbff50
-        }
-        #joined_button {
-            background-color: #00ff00
-        }
-        #not_joined_hero, #joined_hero {
-            background-color: #ff6775
-        }
-        #not_joined_number, #joined_number {
-            background-color: #56ffe4
-        }
-        #joined_profile {
-            background: url("http://via.placeholder.com/512x512") no-repeat center center;
-        }
-    </style>
-</head>
-<body class="">
-    <div id="Loading" air-page="Loading" class="page">
-        <h1>Loading</h1>
-    </div>
-    <div id="NotJoined" air-page="NotJoined" class="page">
-        <div id="not_joined_joystick" air-joystick="joystick" class="button">Joystick</div>
-        <div id="not_joined_button" air-hold-btn="claim" class="button">Claim</div>
-        <div id="not_joined_hero" air-tap-btn="hero" air-hero="true" class="button herodisabled">Hero only</div>
-        <div id="not_joined_number" air-tap-btn="number:6" class="button">Number Button</div>
-    </div>
+All components using the Base mixin have the following properties:
 
-    <script type="text/javascript" src="https://www.airconsole.com/api/airconsole-latest.js"></script>
-    <script src="AirController/js/jquery-1.11.3.min.js" type="text/javascript"></script>
-    <script src="AirController/js/hammer.min.js" type="text/javascript"></script>
-    <script type="text/javascript" src="AirController/js/AirController.js"></script>
+| Property | Type   | Required\|Default | Description                                                  |
+| -------- | ------ | ----------------- | ------------------------------------------------------------ |
+| name     | String | True              | The name of this object                                      |
+| id       | String | false             | Can be used to overwrite the value placed behind -- in the class. |
 
-    <script>
-        controller.init("Joined", AirConsole.ORIENTATION_LANDSCAPE, true);
+#### Anchor Mixin
 
-        controller.onData = function (customData) { console.log("onData: "); console.log(customData); };
-        controller.onShowPage = function (newPage) { console.log("onShowPage "); console.log(newPage); };
-        controller.onBecameHero = function ( console.log("onBecameHero"); ) {};
-    </script>
-</body>
-</html>
+The anchor mixin helps you position objects on your controller. For the most part you don't need the worry about positioning your elements, AirController will handle the css needed to position elements.
+
+------
+
+The anchor mixin will add the following classes to the object when an anchor is set:
+
+anchor & anchor--[anchor]
+
+```html
+<air-button name="jump" anchor="center-center"></air-button> // anchor & anchor--center-center
 ```
-This example will output this:
 
-![Rendered version of above example](http://i.imgur.com/snqW4YY.png)
+------
+
+All components using the Anchor mixin have the following properties:
+
+| Property | Type   | Required\|Default | Description                                                  |
+| -------- | ------ | ----------------- | ------------------------------------------------------------ |
+| anchor   | String | False             | The anchor used to position this element. Values should be in the y-x format. Aka: top-left, top-center, top-right, center-left, center-center, center-right, bottom-left, bottom-center, bottom-right |
+
+#### Premium Mixin
+
+The premium mixin allows certain components to block their action if the users are not marked as premium/hero.
+
+------
+
+The premium mixin will add the following classes to the object when premium-only is set:
+
+premium-only & (premium-only--disabled)
+
+```html
+// With a premium device
+<air-button name="jump" anchor="center-center" premium-only></air-button> // premium-only
+
+// With a non-premium device
+<air-button name="jump" anchor="center-center" premium-only></air-button> // premium-only & premium-only--disabled
+```
+
+------
+
+All components using the Premium mixin have the following properties:
+
+| Property     | Type    | Required\|Default | Description                                   |
+| ------------ | ------- | ----------------- | --------------------------------------------- |
+| premium-only | Boolean | False (false)     | If set the component's action will be blocked |

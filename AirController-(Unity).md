@@ -79,6 +79,9 @@ public virtual void OnPlayerClaimed (Player player){}
 // Is called when a player is unclaimed
 public virtual void OnPlayerUnclaimed (Player player){}
 
+// Is called when a player is disconnected
+public virtual void OnPlayerDisconnected (Player player){}
+
 // Is called when a device is connected
 public virtual void OnDeviceConnected (Device device){}
 
@@ -89,7 +92,7 @@ public virtual void OnDeviceDisconnected (Device device){}
 public virtual void OnDeviceReconnected (Device device){}
 ```
 
-### Functions
+### Methods
 
 Note: The AirController already includes all AirConsole functions as virtual voids, which can all be overriden.
 

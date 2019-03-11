@@ -1,6 +1,6 @@
 ## SaveData
 
-### Functions
+### Methods
 ```C#
 // Sets an int to the savedata
 public void SetInt (string key, int i){}

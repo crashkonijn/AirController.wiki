@@ -72,7 +72,7 @@ public virtual string Classes;
 public Texture2D ProfilePicture { get; private set; }
 ```
 
-### Functions
+### Methods
 ```C#
 // Set's custom data that is sent to the controller
 public void SetData (string key, string data) {}
