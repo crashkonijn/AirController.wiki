@@ -17,7 +17,7 @@ AirPage uses the [Base Mixin](#base-mixin) | [Unity reference](Device)
 
 
 ### Button
-The air-button can be used to send simple inputs to Unity
+The air-button can be used to send simple inputs to Unity. A variety of event modes can be chosen.
 ```HTML
 <air-button name"jump" mode="down">Jump</air-button>
 <air-button name"select-character" mode="down" value="1">Character 1</air-button>
@@ -64,18 +64,33 @@ By adding the air-gyroscope element to a page it will send the device motion & o
 [Unity reference](Input)
 
 ### Pan (drag)
-By adding air-pan="true" to an air-page element it will send pan (drag) events when on that page
+If you add an air-pan element to a page it's area will receive and send pan events.
 
-### Swipe
-By adding air-swipe="true" to an air-page element it will send swipe events when on that page
-
-### Custom data
-If you set data on a device by using Device.SetData(key, data) you can let AirController put that in your HTML automatically by using air-data="key".
-```HTML
-<p air-data="score"></p>
+```html
+<air-pan name="aim" anchor="center-center"></air-pan>
 ```
 
+AirPan uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin) | [Unity reference](Input)
+
+### Swipe
+If you add an air-swipe element to a page it's area will receive and send swipe events.
+
+```html
+<air-swipe name="swipe" anchor="center-center"></air-swipe>
+```
+
+AirSwipe uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin) | [Unity reference](Input)
+
+### Custom data
+If you set data on a device by using Device.SetData(key, data) you can let AirController put that in your HTML automatically by using the air-data element.
+```HTML
+<air-data key="score"></air-data>
+```
+
+AirData uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin) | [Unity reference](Device)
+
 ### Classes
+
 Each device in unity has a Classes variable, it's contents will be added to the class attribute of the body tag in the controller's HTML.
 
 Unity:
