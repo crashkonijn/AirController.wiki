@@ -38,17 +38,43 @@ These are the modes:
 | tap        | Sends the 'down' (onTap) event                               |
 | double-tap | Sends the 'down' (onDoubleTap) event                         |
 
-AirButton uses the [Base Mixin](#base-mixin), [Anchor Mixin](#anchor-mixin) & [Premium Mixin](#premium-mixin) | [Unity reference](unity-device)
+AirButton uses the [Base Mixin](html-mixins#base-mixin), [Anchor Mixin](html-mixins#anchor-mixin) & [Premium Mixin](html-mixins#premium-mixin) | [Unity reference](unity-device#variables)
 
-### Profile image
+### Axis
 
-Loading the users profile image with AirController is exceptionally easy. The below example will load the profile image in there
+The air-axis element behaves almost the same as a button but is used to send vector data to Unity. The below example can be used to send an input vector called move.
 
 ```html
-<air-profile-image name="profile" anchor="center-center"></air-profile-image>
+<air-axis name="move" anchor="center-left" mode="left"></air-axis>
+<air-axis name="move" anchor="top-left" mode="up-left"></air-axis>
+<air-axis name="move" anchor="top-center" mode="up"></air-axis>
+<air-axis name="move" anchor="top-right" mode="up-right"></air-axis>
+<air-axis name="move" anchor="center-right" mode="right"></air-axis>
+<air-axis name="move" anchor="bottom-left" mode="down-left"></air-axis>
+<air-axis name="move" anchor="bottom-center" mode="down"></air-axis>
+<air-axis name="move" anchor="bottom-right" mode="down-right"></air-axis>
 ```
 
-AirProfileImage uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin)
+AirAxis uses the [Base Mixin](html-mixins#base-mixin), [Anchor Mixin](html-mixins#anchor-mixin) & [Premium Mixin](html-mixins#premium-mixin) | [Unity reference](unity-input)
+
+### Joystick
+
+When touching an air-joystick element a Joystick will appear. It's corresponding input will be send to Unity as a Vector2.
+
+> **WARNING:** This should be used for quick prototyping only. [AirConsole strongly advices against it](https://developers.airconsole.com/#!/guides/controller-design).
+
+```html
+<air-axis name="move" anchor="center-left" mode="left"></air-axis>
+<air-axis name="move" anchor="top-left" mode="up-left"></air-axis>
+<air-axis name="move" anchor="top-center" mode="up"></air-axis>
+<air-axis name="move" anchor="top-right" mode="up-right"></air-axis>
+<air-axis name="move" anchor="center-right" mode="right"></air-axis>
+<air-axis name="move" anchor="bottom-left" mode="down-left"></air-axis>
+<air-axis name="move" anchor="bottom-center" mode="down"></air-axis>
+<air-axis name="move" anchor="bottom-right" mode="down-right"></air-axis>
+```
+
+AirJoystick uses the [Base Mixin](html-mixins#base-mixin), [Anchor Mixin](html-mixins#anchor-mixin) & [Premium Mixin](html-mixins#premium-mixin) | [Unity reference](unity-input)
 
 ### Device motion & orientation
 By adding the air-gyroscope element to a page it will send the device motion & orientation data to Unity.
@@ -59,7 +85,7 @@ By adding the air-gyroscope element to a page it will send the device motion & o
 </air-page>
 ```
 
-[Unity reference](Input)
+[Unity reference](unity-input#variables)
 
 ### Pan (drag)
 If you add an air-pan element to a page it's area will receive and send pan events.
@@ -68,7 +94,7 @@ If you add an air-pan element to a page it's area will receive and send pan even
 <air-pan name="aim" anchor="center-center"></air-pan>
 ```
 
-AirPan uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin) | [Unity reference](unity-input)
+AirPan uses the [Base Mixin](html-mixins#base-mixin) & [Anchor Mixin](html-mixins#anchor-mixin) | [Unity reference](unity-input)
 
 ### Swipe
 If you add an air-swipe element to a page it's area will receive and send swipe events.
@@ -77,7 +103,7 @@ If you add an air-swipe element to a page it's area will receive and send swipe 
 <air-swipe name="swipe" anchor="center-center"></air-swipe>
 ```
 
-AirSwipe uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin) | [Unity reference](unity-input)
+AirSwipe uses the [Base Mixin](html-mixins#base-mixin) & [Anchor Mixin](html-mixins#anchor-mixin) | [Unity reference](unity-input)
 
 ### Custom data
 If you set data on a device by using Device.SetData(key, data) you can let AirController put that in your HTML automatically by using the air-data element.
@@ -85,7 +111,33 @@ If you set data on a device by using Device.SetData(key, data) you can let AirCo
 <air-data key="score"></air-data>
 ```
 
-AirData uses the [Base Mixin](#base-mixin) & [Anchor Mixin](#anchor-mixin) | [Unity reference](unity-device)
+AirData has the following properties:
+
+| Property | Type   | Required | Default | Description                            |
+| -------- | ------ | -------- | ------- | -------------------------------------- |
+| key      | String | True     |         | The key under which the data is saved. |
+
+AirData uses the [Base Mixin](html-mixins#base-mixin) & [Anchor Mixin](html-mixins#anchor-mixin) | [Unity reference](unity-device)
+
+### Profile image
+
+Loading the users profile image with AirController is exceptionally easy. The below example will load the profile image in there
+
+```html
+<air-profile-image name="profile" anchor="center-center"></air-profile-image>
+```
+
+AirProfileImage uses the [Base Mixin](html-mixins#base-mixin) & [Anchor Mixin](html-mixins#anchor-mixin)
+
+### Positioning Helper
+
+AirController also contains the air-position object which can be used for easier fixed positioning.
+
+```html
+<air-position anchor="center-center"></air-position>
+```
+
+AirProfileImage uses the [Anchor Mixin](html-mixins#anchor-mixin)
 
 ### Classes
 

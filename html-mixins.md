@@ -1,6 +1,6 @@
 # Mixins
 
-Mixins are sections of code that get reused within AirController (vue)
+Mixins are sections of code that get reused within AirController (vue). Each component describes which mixins they contain. Al features described for each mixin are also present in the components that inherits them.
 
 ## Base Mixin
 
@@ -13,9 +13,14 @@ The base mixin will add the following classes to the object:
 [component-name] & [component-name]--[id || name]
 
 ```html
-<air-button name="jump"></air-button> // air-button & air-button--jump
-<air-axis name="move"></air-axis> // air-axis & air-axis--move
-<air-axis id="left" name="move"></air-axis> // air-axis & air-axis--left
+<air-button name="jump"></air-button>
+// air-button & air-button--jump
+
+<air-axis name="move"></air-axis>
+// air-axis & air-axis--move
+
+<air-axis id="left" name="move"></air-axis>
+// air-axis & air-axis--left
 ```
 
 ------
@@ -38,7 +43,8 @@ The anchor mixin will add the following classes to the object when an anchor is 
 anchor & anchor--[anchor]
 
 ```html
-<air-button name="jump" anchor="center-center"></air-button> // anchor & anchor--center-center
+<air-button name="jump" anchor="center-center"></air-button>
+// anchor & anchor--center-center
 ```
 
 ------
@@ -61,10 +67,12 @@ premium-only & (premium-only--disabled)
 
 ```html
 // With a premium device
-<air-button name="jump" anchor="center-center" premium-only></air-button> // premium-only
+<air-button name="jump" anchor="center-center" premium-only></air-button>
+// premium-only
 
 // With a non-premium device
-<air-button name="jump" anchor="center-center" premium-only></air-button> // premium-only & premium-only--disabled
+<air-button name="jump" anchor="center-center" premium-only></air-button>
+// premium-only & premium-only--disabled
 ```
 
 ------
