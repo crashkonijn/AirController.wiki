@@ -77,3 +77,13 @@ public Texture2D ProfilePicture { get; private set; }
 // Set's custom data that is sent to the controller
 public void SetData (string key, string data) {}
 ```
+Below is an example of how to grab data within Vue
+```JS
+    export default {
+        computed: {
+            score() {
+                return this.$store.getters.getCustomData("score");
+            }
+        },
+    }
+```
